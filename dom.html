@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DOM Assignment Solutions</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 800px; margin: 20px auto; padding: 0 12px; }
+  section { border: 1px solid #ccc; padding: 12px; margin-bottom: 16px; border-radius: 6px; }
+  input { margin: 4px 0; padding: 4px; }
+  button { margin: 4px; padding: 5px 10px; cursor: pointer; }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid #999; padding: 6px; text-align: left; }
+  .styled-p { background-color: lightgray; font-size: 20px; font-weight: bold; }
+  .styled-h { color: blue; }
+  .error { color: red; } .success { color: green; }
+</style>
+</head>
+<body>
+
+<!-- Q1 -->
+<section>
+  <h3>Q1</h3>
+  <h2 id="q1Heading">Welcome to My Website</h2>
+  <button onclick="document.getElementById('q1Heading').textContent='Welcome to JavaScript DOM!'">Change Text</button>
+</section>
+
+<!-- Q2 -->
+<section>
+  <h3>Q2</h3>
+  <p id="q2Para">Change my background color.</p>
+  <button onclick="setColor('red')">Red</button>
+  <button onclick="setColor('green')">Green</button>
+  <button onclick="setColor('blue')">Blue</button>
+</section>
+
+<!-- Q3 -->
+<section>
+  <h3>Q3</h3>
+  <input type="text" placeholder="Username"><br>
+  <input type="password" id="pass" placeholder="Password"><br>
+  <button onclick="togglePassword()">Show Password</button>
+</section>
+
+<!-- Q4 -->
+<section>
+  <h3>Q4</h3>
+  <input type="text" id="q4Name" placeholder="Student name">
+  <button onclick="showGreeting()">Submit</button>
+  <p id="q4Result"></p>
+</section>
+
+<!-- Q5 -->
+<section>
+  <h3>Q5</h3>
+  <h2 id="counter">0</h2>
+  <button onclick="increment()">Increment</button>
+  <button onclick="decrement()">Decrement</button>
+  <button onclick="resetCounter()">Reset</button>
+</section>
+
+<!-- Q6 (put cat.jpg and dog.jpg in the same folder, or use image URLs) -->
+<section>
+  <h3>Q6</h3>
+  <img id="myImage" src="cat.jpg" alt="Cat" width="150"><br>
+  <button onclick="document.getElementById('myImage').src='dog.jpg'">Change Image</button>
+</section>
+
+<!-- Q7 -->
+<section>
+  <h3>Q7</h3>
+  <input type="text" id="itemInput" placeholder="Enter item">
+  <button onclick="addItem()">Add Item</button>
+  <ul id="itemList"></ul>
+</section>
+
+<!-- Q8 -->
+<section>
+  <h3>Q8</h3>
+  <ul id="studentList">
+    <li>Ram</li><li>Hari</li><li>Sita</li><li>Gita</li><li>Shyam</li>
+  </ul>
+  <button onclick="removeLast()">Remove Last Student</button>
+  <p id="q8Msg"></p>
+</section>
+
+<!-- Q9 -->
+<section>
+  <h3>Q9 Registration</h3>
+  <input type="text" id="regName" placeholder="Name"><br>
+  <input type="text" id="regEmail" placeholder="Email"><br>
+  <input type="password" id="regPass" placeholder="Password"><br>
+  <button onclick="validateForm()">Submit</button>
+  <p id="regMsg"></p>
+</section>
+
+<!-- Q10 -->
+<section>
+  <h3>Q10</h3>
+  <h2 id="q10Heading">JavaScript DOM</h2>
+  <p id="q10Para">DOM lets JavaScript change a web page dynamically.</p>
+  <button onclick="applyStyling()">Apply Styling</button>
+</section>
+
+<!-- Q11 -->
+<section>
+  <h3>Q11 Student Registration Form</h3>
+  <input type="text" id="sName" placeholder="Student Name"><br>
+  <input type="text" id="sRoll" placeholder="Roll Number"><br>
+  <input type="text" id="sSection" placeholder="Section"><br>
+  <input type="number" id="sAge" placeholder="Age"><br>
+  <input type="text" id="sAddress" placeholder="Address"><br>
+  <input type="text" id="sPhone" placeholder="Phone Number"><br>
+  <button onclick="addStudent()">Add Student</button>
+  <button onclick="clearForm()">Clear Form</button>
+  <p id="sMsg"></p>
+
+  <h4>Student Records</h4>
+  <table>
+    <thead>
+      <tr><th>Roll No.</th><th>Name</th><th>Section</th><th>Action</th></tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+</section>
+
+<script>
+// Q2
+function setColor(color) {
+  document.getElementById("q2Para").style.backgroundColor = color;
+}
+
+// Q3
+function togglePassword() {
+  let p = document.getElementById("pass");
+  p.type = (p.type === "password") ? "text" : "password";
+}
+
+// Q4
+function showGreeting() {
+  let name = document.getElementById("q4Name").value.trim();
+  document.getElementById("q4Result").textContent =
+    "Hello, " + name + "! Welcome to the class.";
+}
+
+// Q5
+let count = 0;
+function updateCounter() { document.getElementById("counter").textContent = count; }
+function increment() { count++; updateCounter(); }
+function decrement() { count--; updateCounter(); }
+function resetCounter() { count = 0; updateCounter(); }
+
+// Q7
+function addItem() {
+  let input = document.getElementById("itemInput");
+  if (input.value.trim() === "") return;
+  let li = document.createElement("li");
+  li.textContent = input.value;
+  document.getElementById("itemList").appendChild(li);
+  input.value = "";
+}
+
+// Q8
+function removeLast() {
+  let list = document.getElementById("studentList");
+  let last = list.lastElementChild;
+  if (last) {
+    last.remove();
+  } else {
+    document.getElementById("q8Msg").textContent = "The list is already empty.";
+  }
+}
+
+// Q9
+function validateForm() {
+  let name = document.getElementById("regName").value.trim();
+  let email = document.getElementById("regEmail").value.trim();
+  let pass = document.getElementById("regPass").value.trim();
+  let msg = document.getElementById("regMsg");
+  msg.className = "error";
+
+  if (name === "" || email === "" || pass === "") {
+    msg.textContent = "All fields must be filled.";
+  } else if (name.length < 3) {
+    msg.textContent = "Name must contain at least 3 characters.";
+  } else if (!email.includes("@")) {
+    msg.textContent = "Email must contain @.";
+  } else if (pass.length < 6) {
+    msg.textContent = "Password must contain at least 6 characters.";
+  } else {
+    msg.className = "success";
+    msg.textContent = "Registration Successful!";
+  }
+}
+
+// Q10
+function applyStyling() {
+  document.getElementById("q10Heading").classList.add("styled-h");
+  document.getElementById("q10Para").classList.add("styled-p");
+}
+
+// Q11
+function addStudent() {
+  let name = document.getElementById("sName").value.trim();
+  let roll = document.getElementById("sRoll").value.trim();
+  let section = document.getElementById("sSection").value.trim();
+  let age = document.getElementById("sAge").value.trim();
+  let address = document.getElementById("sAddress").value.trim();
+  let phone = document.getElementById("sPhone").value.trim();
+  let msg = document.getElementById("sMsg");
+  msg.className = "error";
+
+  if (!name || !roll || !section || !age || !address || !phone) {
+    msg.textContent = "Please fill in all fields.";
+    return;
+  }
+  if (Number(age) <= 0) {
+    msg.textContent = "Age must be greater than 0.";
+    return;
+  }
+
+  let tr = document.createElement("tr");
+  [roll, name, section].forEach(function (value) {
+    let td = document.createElement("td");
+    td.textContent = value;
+    tr.appendChild(td);
+  });
+
+  let actionTd = document.createElement("td");
+  let delBtn = document.createElement("button");
+  delBtn.textContent = "Delete";
+  delBtn.onclick = function () { tr.remove(); };
+  actionTd.appendChild(delBtn);
+  tr.appendChild(actionTd);
+
+  document.getElementById("studentTable").appendChild(tr);
+  msg.className = "success";
+  msg.textContent = "Student added successfully!";
+}
+
+function clearForm() {
+  ["sName", "sRoll", "sSection", "sAge", "sAddress", "sPhone"].forEach(function (id) {
+    document.getElementById(id).value = "";
+  });
+}
+</script>
+</body>
+</html>
